@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "value": "17 / 200+",
+      "label": "Google Summer of Code 2026, interview stage, DeepChem",
+      "icon": "code",
+      "href": "#recognition",
+      "project": ""
+    },
+    {
+      "value": "Top 2,000",
+      "label": "Flipkart GRiD 8.0 semifinalist, of 165,000+",
+      "icon": "trophy",
+      "href": "#recognition",
+      "project": ""
+    },
+    {
+      "value": "2,049 / 2,050",
+      "label": "failing tests caught by siftwise on rdflib",
+      "icon": "check",
+      "href": "#siftwise",
+      "project": "siftwise"
+    },
+    {
+      "value": "5.9k+",
+      "label": "downloads of my Hugging Face datasets",
+      "icon": "download",
+      "href": "#hub",
+      "project": ""
+    },
+    {
+      "value": "9.01",
+      "label": "CGPA at MSRIT",
+      "icon": "cap",
+      "href": "#experience",
+      "project": ""
+    }
+  ]
+}

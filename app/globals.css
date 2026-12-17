@@ -1,0 +1,258 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Dark mode is a class on <html>, set before paint by the script in layout.tsx */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Neutral surfaces with ONE brand colour, light green #b6f36a.
+   accent       green fill (buttons, highlight tile, active tab, selection); text on it is black
+   brand        green for lines, dots, focus rings: deep green in light mode so it shows on the pale bg
+   link         green text: #3f7d12 in light mode (4.7:1 on the page), #b6f36a in dark
+   Project colours appear only on dock icons and the 3px line on project cards. */
+:root {
+  --bg: #f6f8f1;
+  --surface: #ffffff;
+  --surface-2: #eef2e6;
+  --surface-3: #e3e8d9;
+  --ink: #0a0a0a;
+  --ink-2: #5f6658; /* 5.6:1 on the page */
+  --ink-3: #5f6658;
+  --line: #e3e8d9;
+  --line-strong: #cdd5bf;
+  --accent: #b6f36a;
+  --accent-hover: #a5e553;
+  --accent-ink: #0a0a0a;
+  --brand: #3f7d12;
+  --link: #3f7d12;
+  /* Light mode only: very soft, neutral */
+  --sh-1: 0 1px 2px rgb(10 10 10 / 0.04);
+  --sh-2: 0 1px 2px rgb(10 10 10 / 0.04), 0 2px 8px rgb(10 10 10 / 0.04);
+  --sh-3: 0 1px 2px rgb(10 10 10 / 0.04), 0 8px 24px rgb(10 10 10 / 0.06);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #050505;
+  --surface: #0f0f10;
+  --surface-2: #161618;
+  --surface-3: #1f1f22;
+  --ink: #f2f2f2;
+  --ink-2: #a1a1aa;
+  --ink-3: #a1a1aa;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.14);
+  --accent: #b6f36a;
+  --accent-hover: #c4f784;
+  --accent-ink: #0a0a0a;
+  --brand: #b6f36a;
+  --link: #b6f36a;
+  /* Dark mode uses borders, not shadows */
+  --sh-1: none;
+  --sh-2: none;
+  --sh-3: none;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-brand: var(--brand);
+  --color-link: var(--link);
+
+  --shadow-1: var(--sh-1);
+  --shadow-2: var(--sh-2);
+  --shadow-3: var(--sh-3);
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-display: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  /* The hero background is full-bleed (100vw); clip keeps it from adding a horizontal scrollbar */
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* One container for every section, header and footer: 1120px of content */
+.container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(1120px + 4rem);
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .container-site {
+    padding-inline: 2rem;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Anchored sections land below the sticky 64px header with 24px to spare */
+[id] {
+  scroll-margin-top: calc(4rem + 24px);
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Hero page-load sequence. Pure CSS so it starts before hydration.
+   Each element sets its own start time with style="--d: 0.3s". */
+@keyframes in-fade {
+  from { opacity: 0; }
+}
+@keyframes in-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes in-reveal {
+  from { transform: translateY(108%); }
+}
+.in-fade { animation: in-fade 0.4s ease-out both; animation-delay: var(--d, 0s); }
+.in-rise { animation: in-rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0s); }
+.in-reveal { animation: in-reveal 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--d, 0s); }
+
+/* Hero photo badge: a slow float. Uses translate so it composes with the 3D transform. */
+@keyframes float-badge {
+  50% { translate: 0 -6px; }
+}
+.float-badge { animation: float-badge 4s ease-in-out infinite; }
+
+/* Project tabs: auto-advance progress bar (duration set inline) */
+@keyframes tab-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.tab-progress {
+  animation-name: tab-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+/* Blog post body: typography plugin, coloured from the site tokens so both themes follow */
+.prose-site {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--ink-2);
+  --tw-prose-links: var(--link);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--ink-3);
+  --tw-prose-bullets: var(--ink-3);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--line-strong);
+  --tw-prose-captions: var(--ink-3);
+  --tw-prose-code: var(--ink);
+  --tw-prose-th-borders: var(--line-strong);
+  --tw-prose-td-borders: var(--line);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  max-width: 68ch;
+}
+.prose-site :where(h2, h3) {
+  letter-spacing: -0.02em;
+  scroll-margin-top: 6rem;
+}
+.prose-site :where(a) {
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+}
+.prose-site :where(a):hover {
+  text-decoration-color: var(--link);
+}
+.prose-site :where(:not(pre) > code) {
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 0.1em 0.35em;
+  font-weight: 500;
+}
+.prose-site :where(:not(pre) > code)::before,
+.prose-site :where(:not(pre) > code)::after {
+  content: none;
+}
+.prose-site :where(pre) {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+/* Shiki writes both themes as CSS variables; switch to the dark one with the site theme */
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Hide scrollbars on horizontal scroll rows (they stay scrollable) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Elements marked data-end-state show their final frame, even before JS runs */
+  .in-fade,
+  .in-rise,
+  .in-reveal,
+  .float-badge {
+    animation: none !important;
+  }
+  [data-end-state] {
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

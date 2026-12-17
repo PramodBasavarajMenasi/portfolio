@@ -1,0 +1,64 @@
+{
+  "jobs": [
+    {
+      "org": "Innerverse Tech",
+      "monogram": "IV",
+      "accent": "#7048e8",
+      "role": "AI Product Intern",
+      "dates": "Feb 2026 – Aug 2026",
+      "location": "",
+      "points": [
+        "Debugged and validated PySpark pipelines over 100 GB+ of data.",
+        "Fixed product bugs across applications.",
+        "Led an assigned project end to end, through testing to on-time delivery."
+      ],
+      "skills": [
+        "PySpark",
+        "Data pipelines",
+        "Debugging",
+        "Testing"
+      ],
+      "links": []
+    },
+    {
+      "org": "AICTE & Edunet Foundation",
+      "monogram": "AE",
+      "accent": "#0b7285",
+      "role": "AI & Cloud Technology Intern",
+      "dates": "Sep 2025 – Oct 2025",
+      "location": "",
+      "points": [
+        "Built a Smart Trip Planner with maps, route optimisation and stop suggestions, using the Perplexity API and GPT-OSS-20B for itineraries."
+      ],
+      "skills": [
+        "Perplexity API",
+        "GPT-OSS-20B",
+        "Route optimisation",
+        "Maps"
+      ],
+      "links": []
+    },
+    {
+      "org": "Texas Instruments",
+      "monogram": "TI",
+      "accent": "#c92a2a",
+      "role": "Mentorship program",
+      "dates": "2024",
+      "location": "",
+      "points": [
+        "Embedded C, IoT and ML; built an IoT embedded project with TI engineers."
+      ],
+      "skills": [
+        "Embedded C",
+        "IoT",
+        "ML"
+      ],
+      "links": [
+        {
+          "label": "Automatic nightlight",
+          "href": "https://github.com/PramodBasavarajMenasi/Automatic-Nightlight-Project"
+        }
+      ]
+    }
+  ]
+}

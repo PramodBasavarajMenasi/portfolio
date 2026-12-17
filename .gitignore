@@ -1,0 +1,25 @@
+# dependencies and build output
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets: Keystatic GitHub App keys, Vercel env pulls, any .env file
+.env*
+.vercel
+
+# screenshots, scratch and tool folders (never part of the site)
+screenshots/
+scratchpad/
+*.png.tmp
+.github/modernize/
+
+# logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# editor/assistant local settings
+.claude/settings.local.json

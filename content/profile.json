@@ -1,0 +1,11 @@
+{
+  "intro": "Final-year Electronics & Communication student at MSRIT, Bengaluru (CGPA 9.01). I build AI and developer tools — my open-source project siftwise cuts CI time by running only the tests a code change can break. I also train transformers, build ML for healthcare and design hardware in Verilog.",
+  "roleTags": [
+    "AI Engineer",
+    "Machine Learning",
+    "Developer Tools",
+    "Open Source",
+    "Hardware"
+  ],
+  "me": "/photo/me.jpeg"
+}

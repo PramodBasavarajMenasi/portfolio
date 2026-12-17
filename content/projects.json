@@ -1,0 +1,459 @@
+{
+  "projects": [
+    {
+      "id": "siftwise",
+      "accent": "#2563eb",
+      "group": "featured",
+      "repo": "siftwise",
+      "short": "siftwise",
+      "name": "siftwise",
+      "year": "2026",
+      "tagline": "Test impact analysis for CI.",
+      "summary": "Test impact analysis for CI.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "MCP"
+      ],
+      "uses": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "CI/CD",
+        "MCP"
+      ],
+      "points": [],
+      "links": [],
+      "status": ""
+    },
+    {
+      "id": "verdictwise",
+      "accent": "#7048e8",
+      "group": "featured",
+      "repo": "verdictwise",
+      "short": "verdictwise",
+      "name": "verdictwise",
+      "year": "2026",
+      "status": "In progress",
+      "tagline": "A verification agent for coding agents.",
+      "summary": "A verification agent for coding agents, built on siftwise.",
+      "stack": [
+        "Python",
+        "LLM agents",
+        "MCP"
+      ],
+      "uses": [
+        "Python",
+        "LLMs",
+        "MCP",
+        "CI/CD"
+      ],
+      "points": [
+        "A coding agent calls verify_change after editing code and gets one short verdict: pass, regression (with the changed line that most likely caused it), flaky (with re-run evidence) or unknown.",
+        "It runs only the tests siftwise says the change can affect, re-runs failures to tell flaky from real, and asks an LLM only when the stack trace doesn't point to a cause."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/PramodBasavarajMenasi/verdictwise"
+        }
+      ]
+    },
+    {
+      "id": "physics",
+      "accent": "#e8590c",
+      "group": "ai",
+      "repo": "ML4SCI",
+      "short": "Physics AI",
+      "name": "Symbolic Physics AI",
+      "year": "2026",
+      "tagline": "Transformers that recover physics equations from data.",
+      "summary": "Transformers that recover physics equations from data and predict QED/QCD squared amplitudes, built for the ML4SCI GSoC 2026 tasks.",
+      "stack": [
+        "PyTorch",
+        "Transformers",
+        "LoRA",
+        "LM-JEPA",
+        "MoE",
+        "Genetic programming"
+      ],
+      "uses": [
+        "Python",
+        "PyTorch",
+        "LLMs"
+      ],
+      "points": [
+        "Symbolic regression on 97 AI-Feynman equations: a GQA + SwiGLU transformer whose beam search seeds a genetic-programming search, reaching 0.7526 test exact match.",
+        "Squared amplitudes for QED and QCD: a joint model with domain embeddings and a mixture of experts, then LoRA fine-tuning of 0.6% of the parameters (160K of 28M) for 0.9444 test exact match.",
+        "Also built a physics-informed decoder, a Titans memory-augmented transformer and LM-JEPA pretraining. All checkpoints are on Hugging Face."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/PramodBasavarajMenasi/ML4SCI"
+        },
+        {
+          "label": "Checkpoints on Hugging Face",
+          "href": "https://huggingface.co/menasi11"
+        }
+      ],
+      "status": ""
+    },
+    {
+      "id": "sfn",
+      "accent": "#d6336c",
+      "group": "ai",
+      "repo": "Diabetes_Detection_Using_Plantar_Pressure-Analysis",
+      "short": "Diabetes risk",
+      "name": "Diabetic risk detection",
+      "year": "2026",
+      "tagline": "Spots diabetic neuropathy in foot pressure scans.",
+      "summary": "Detects diabetic peripheral neuropathy from plantar pressure reports.",
+      "stack": [
+        "Python",
+        "Scikit-learn",
+        "n8n",
+        "FastAPI",
+        "Docker",
+        "Streamlit"
+      ],
+      "uses": [
+        "Python",
+        "FastAPI",
+        "Docker",
+        "LLMs"
+      ],
+      "points": [
+        "n8n workflows with Gemini 2.5 Flash pull plantar pressure features out of hospital PDF reports.",
+        "Worked with clinicians to keep 20 clinically meaningful features out of 42.",
+        "SVM classifier reaching up to 90% accuracy, served by a FastAPI backend with a Streamlit front end; Llama 3 writes patient-friendly summaries."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/PramodBasavarajMenasi/Diabetes_Detection_Using_Plantar_Pressure-Analysis"
+        }
+      ],
+      "status": ""
+    },
+    {
+      "id": "transformer",
+      "accent": "#099268",
+      "group": "ai",
+      "repo": "decoder-only-transformer-from-scratch",
+      "short": "Transformer",
+      "name": "Decoder-only transformer from scratch",
+      "year": "2025",
+      "tagline": "A small language model, every block by hand.",
+      "summary": "A small language model with BPE, RoPE, grouped-query attention and SwiGLU, sized for a single T4 GPU.",
+      "stack": [
+        "Python",
+        "PyTorch"
+      ],
+      "uses": [
+        "Python",
+        "PyTorch",
+        "LLMs"
+      ],
+      "points": [
+        "Every block written by hand: tokenizer, rotary embeddings, grouped-query attention and a mixture-of-experts SwiGLU feed-forward.",
+        "5 decoder blocks, hidden size 384, 10,000-token vocabulary, trained in mixed precision on a Colab T4."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/PramodBasavarajMenasi/decoder-only-transformer-from-scratch"
+        }
+      ],
+      "status": ""
+    },
+    {
+      "id": "bpe",
+      "accent": "#e67700",
+      "group": "ai",
+      "repo": "BPE_Tokenization",
+      "short": "BPE tokenizer",
+      "name": "BPE tokenizer from scratch",
+      "year": "2025",
+      "tagline": "A GPT-style tokenizer, built from scratch.",
+      "summary": "A GPT-style byte pair encoding tokenizer, checked against tiktoken.",
+      "stack": [
+        "Python",
+        "pytest"
+      ],
+      "uses": [
+        "Python",
+        "LLMs"
+      ],
+      "points": [
+        "A basic tokenizer, a regex tokenizer with GPT-4 style pre-splitting, and a GPT-4 tokenizer with its special tokens.",
+        "pytest suite checks encode/decode round trips and compares the output with tiktoken."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/PramodBasavarajMenasi/BPE_Tokenization"
+        }
+      ],
+      "status": ""
+    },
+    {
+      "id": "onnx",
+      "accent": "#5c940d",
+      "group": "ai",
+      "repo": "ONNX-NLP-DNN-Perf-",
+      "short": "ONNX NLP",
+      "name": "Tokenization inside ONNX models",
+      "year": "2025",
+      "tagline": "Tokenization moved inside the model graph.",
+      "summary": "Shows why tokenization belongs inside an ONNX NLP model instead of a separate preprocessing step.",
+      "stack": [
+        "Python",
+        "ONNX Runtime",
+        "Transformers",
+        "OpenCV"
+      ],
+      "uses": [
+        "Python",
+        "LLMs"
+      ],
+      "points": [
+        "Moving tokenization into the model cut execution time from 2.55 s to 0.38 s and memory from 53.31 KB to 46.17 KB."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/PramodBasavarajMenasi/ONNX-NLP-DNN-Perf-"
+        }
+      ],
+      "status": ""
+    },
+    {
+      "id": "deepchem",
+      "accent": "#2f9e44",
+      "group": "ai",
+      "repo": "DeepChem",
+      "short": "DeepChem",
+      "name": "OLMo × DeepChem",
+      "year": "2026",
+      "tagline": "An OLMo language model for molecules.",
+      "summary": "My GSoC 2026 prototype for DeepChem: an OLMo language model adapted to molecular ML using SMILES as text.",
+      "stack": [
+        "PyTorch",
+        "Transformers",
+        "LoRA",
+        "DeepChem"
+      ],
+      "uses": [
+        "Python",
+        "PyTorch",
+        "LLMs"
+      ],
+      "points": [
+        "One OLMoAPI class covers continued pretraining (ZINC15), molecule generation (MOSES, 1.9M SMILES), classification (SIDER) and regression (ESOL, Lipophilicity).",
+        "OLMo-1B with LoRA rank 8 trains 5.2M of 1,182M parameters, on DeepChem MolNet loaders with scaffold splits, as groundwork for OLMo-7B."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/PramodBasavarajMenasi/DeepChem"
+        }
+      ],
+      "status": ""
+    },
+    {
+      "id": "incidentops",
+      "accent": "#e03131",
+      "group": "agents",
+      "repo": "Incidentops-env",
+      "short": "IncidentOps",
+      "name": "IncidentOps",
+      "year": "2026",
+      "tagline": "An RL environment for production incidents.",
+      "summary": "An OpenEnv reinforcement learning environment where agents handle production incidents.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "OpenEnv",
+        "Docker"
+      ],
+      "uses": [
+        "Python",
+        "FastAPI",
+        "Docker",
+        "LLMs"
+      ],
+      "points": [
+        "Built for the Meta PyTorch Hackathon × Scaler with easy, medium and hard incidents: a bad deploy, a database timeout cascade and an ambiguous regional DNS failure.",
+        "step(), reset() and state() over HTTP with alerts, logs and an SLA step budget, and a shaped reward for gathering evidence, escalating to the right team and resolving fast.",
+        "Runs as a live Hugging Face Space."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/PramodBasavarajMenasi/Incidentops-env"
+        },
+        {
+          "label": "Live Space",
+          "href": "https://huggingface.co/spaces/menasi11/incidentops-env"
+        }
+      ],
+      "status": ""
+    },
+    {
+      "id": "crypto",
+      "accent": "#1098ad",
+      "group": "agents",
+      "repo": "Crypto-Market-Analysis-",
+      "short": "Crypto AI",
+      "name": "Crypto market analysis",
+      "year": "2025",
+      "tagline": "Live crypto prices with AI news summaries.",
+      "summary": "A live crypto dashboard with AI news summaries.",
+      "stack": [
+        "Python",
+        "Streamlit",
+        "LangGraph"
+      ],
+      "uses": [
+        "Python",
+        "LLMs"
+      ],
+      "points": [
+        "Live prices from CoinGecko plus news summaries from Perplexity Sonar Pro and GPT-OSS-20B, orchestrated with LangGraph."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/PramodBasavarajMenasi/Crypto-Market-Analysis-"
+        }
+      ],
+      "status": ""
+    },
+    {
+      "id": "upsell",
+      "accent": "#ae3ec9",
+      "group": "agents",
+      "repo": "Smart-Upsell-Agent",
+      "short": "Upsell agent",
+      "name": "Smart upsell agent",
+      "year": "2025",
+      "tagline": "Suggests the upgrade that fixes the user's problem.",
+      "summary": "An agent that watches how people use a SaaS product and suggests the upgrade that fixes their actual problem.",
+      "stack": [
+        "Python",
+        "n8n",
+        "PostgreSQL",
+        "Streamlit"
+      ],
+      "uses": [
+        "Python",
+        "PostgreSQL",
+        "LLMs"
+      ],
+      "points": [
+        "n8n workflows log user activity to PostgreSQL, and GPT-OSS-20B spots workflow inefficiencies and writes a personalised suggestion.",
+        "A scheduled workflow runs every 30 minutes and sends in-app tips and follow-up emails."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/PramodBasavarajMenasi/Smart-Upsell-Agent"
+        }
+      ],
+      "status": ""
+    },
+    {
+      "id": "aes",
+      "accent": "#a16207",
+      "group": "hardware",
+      "repo": "Advance-Encryption-Standard",
+      "short": "AES-128",
+      "name": "AES-128 in SystemVerilog",
+      "year": "2025",
+      "tagline": "AES-128 encryption in hardware.",
+      "summary": "AES-128 encryption and decryption in hardware, verified against NIST test vectors.",
+      "stack": [
+        "SystemVerilog",
+        "ModelSim"
+      ],
+      "uses": [
+        "Verilog"
+      ],
+      "points": [
+        "Key expansion, SubBytes, ShiftRows, MixColumns and AddRoundKey over 10 rounds, for both encryption and decryption.",
+        "Testbenches pass the NIST FIPS-197 vectors in both directions."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/PramodBasavarajMenasi/Advance-Encryption-Standard"
+        },
+        {
+          "label": "Project page",
+          "href": "https://pramodbasavarajmenasi.github.io/Advance-Encryption-Standard/"
+        }
+      ],
+      "status": ""
+    },
+    {
+      "id": "arbiter",
+      "accent": "#495057",
+      "group": "hardware",
+      "repo": "Arbiter",
+      "short": "Arbiter",
+      "name": "Bus arbiters in Verilog",
+      "year": "2025",
+      "tagline": "Decides which device gets the shared bus.",
+      "summary": "Fixed-priority and round-robin arbiters that decide which device gets a shared resource.",
+      "stack": [
+        "Verilog"
+      ],
+      "uses": [
+        "Verilog"
+      ],
+      "points": [
+        "Fixed-priority arbiters for 2, 3 and 4 request lines.",
+        "Simple, modified and N-line round-robin arbiters built on a ring counter, so no requesting device starves."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/PramodBasavarajMenasi/Arbiter"
+        }
+      ],
+      "status": ""
+    },
+    {
+      "id": "nightlight",
+      "accent": "#364fc7",
+      "group": "hardware",
+      "repo": "Automatic-Nightlight-Project",
+      "short": "Nightlight",
+      "name": "Automatic nightlight",
+      "year": "2024",
+      "tagline": "Turns on only when it's dark and someone passes.",
+      "summary": "A light that turns on only when it is dark and someone walks by. Built in the Texas Instruments mentorship.",
+      "stack": [
+        "C++",
+        "Arduino",
+        "PIR sensor",
+        "LDR"
+      ],
+      "uses": [],
+      "points": [
+        "An LDR checks for darkness and a PIR sensor for motion; the LED stays on for 3 seconds after movement and stays off in daylight."
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "href": "https://github.com/PramodBasavarajMenasi/Automatic-Nightlight-Project"
+        }
+      ],
+      "status": ""
+    }
+  ]
+}
